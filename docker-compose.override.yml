@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # Development MongoDB
+  mongodb:
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: heal_dev
+
+  # Development Backend
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - backend_uploads:/app/uploads
+    environment:
+      NODE_ENV: development
+      MONGODB_URI: mongodb://admin:password@mongodb:27017/heal_dev?authSource=admin
+      JWT_SECRET: development-jwt-secret-key
+      JWT_REFRESH_SECRET: development-refresh-secret-key
+      FRONTEND_URL: http://localhost:5173
+    command: npm run dev
+
+  # Development Frontend
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      VITE_API_URL: http://localhost:5000/api
+      VITE_APP_DEBUG: true
+    command: npm run dev -- --host
+
+volumes:
+  backend_uploads:

@@ -1,0 +1,51 @@
+2025-11-18 03:58:14:5814 [[31merror[39m]: [31muncaughtException: write EIO[39m
+[31mError: write EIO[39m
+[31m    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:95:16)[39m
+Error: write EIO
+    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:95:16)
+{
+  "error": {
+    "errno": -5,
+    "code": "EIO",
+    "syscall": "write"
+  },
+  "exception": true,
+  "date": "Tue Nov 18 2025 03:58:14 GMT+0530 (India Standard Time)",
+  "process": {
+    "pid": 76371,
+    "uid": 1000,
+    "gid": 1000,
+    "cwd": "/home/pradheep/Documents/heal/backend",
+    "execPath": "/home/pradheep/.nvm/versions/node/v20.19.1/bin/node",
+    "version": "v20.19.1",
+    "argv": [
+      "/home/pradheep/.nvm/versions/node/v20.19.1/bin/node",
+      "/home/pradheep/Documents/heal/backend/server.js"
+    ],
+    "memoryUsage": {
+      "rss": 86110208,
+      "heapTotal": 29163520,
+      "heapUsed": 26385008,
+      "external": 20764350,
+      "arrayBuffers": 18336750
+    }
+  },
+  "os": {
+    "loadavg": [
+      0.81,
+      1.82,
+      2.37
+    ],
+    "uptime": 12188.1
+  },
+  "trace": [
+    {
+      "column": 16,
+      "file": "node:internal/stream_base_commons",
+      "function": "WriteWrap.onWriteComplete [as oncomplete]",
+      "line": 95,
+      "method": "onWriteComplete [as oncomplete]",
+      "native": false
+    }
+  ]
+}

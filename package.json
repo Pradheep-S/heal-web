@@ -1,0 +1,64 @@
+{
+  "name": "heal",
+  "version": "1.0.0",
+  "description": "Health Entry And Analytics Link - Comprehensive Healthcare Data Management Platform",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "test": "concurrently \"cd backend && npm test\" \"cd frontend && npm test\"",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "lint": "concurrently \"npm run lint:backend\" \"npm run lint:frontend\"",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:fix": "concurrently \"npm run lint:fix:backend\" \"npm run lint:fix:frontend\"",
+    "lint:fix:backend": "cd backend && npm run lint:fix",
+    "lint:fix:frontend": "cd frontend && npm run lint:fix",
+    "docker:dev": "docker-compose up",
+    "docker:prod": "docker-compose -f docker-compose.yml up",
+    "docker:build": "docker-compose build",
+    "docker:down": "docker-compose down",
+    "docker:clean": "docker-compose down -v --rmi all",
+    "seed": "cd backend && npm run seed"
+  },
+  "keywords": [
+    "healthcare",
+    "analytics",
+    "mern",
+    "nodejs",
+    "react",
+    "mongodb",
+    "express",
+    "health-management",
+    "data-analytics",
+    "performance-tracking"
+  ],
+  "author": "HEAL Development Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/heal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/heal/issues"
+  },
+  "homepage": "https://github.com/your-username/heal#readme",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
